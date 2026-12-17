@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS WISDOM – Class 10</title>
+<meta name="theme-color" content="#173b72">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f6fb;color:#172033}
+header{background:#173b72;color:white;padding:22px 16px;text-align:center}header h1{margin:0 0 6px;font-size:28px}header p{margin:0}
+main{max-width:900px;margin:auto;padding:16px}.hero,.panel{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #10264b12}
+h2{margin:0 0 12px;color:#173b72}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+button{border:0;border-radius:12px;padding:13px;background:#e7efff;color:#173b72;font-weight:700;font-size:15px;cursor:pointer}
+button:focus{outline:3px solid #f0b429}.primary{background:#173b72;color:white}.muted{color:#596579;font-size:14px}
+#content{line-height:1.65} .q{padding:12px;background:#f5f7fb;border-radius:12px;margin:10px 0}
+input{width:100%;padding:12px;border:1px solid #ccd5e3;border-radius:10px;margin:8px 0}
+footer{text-align:center;padding:22px;color:#68758a;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>RS WISDOM</h1><p>सीखें आसान तरीके से • Class 10 • UP Board</p></header>
+<main>
+<section class="hero">
+<h2>आपका स्वागत है!</h2>
+<p>कक्षा 10 के विषय चुनें और पढ़ाई शुरू करें। यह शुरुआती वेबसाइट संस्करण है।</p>
+<p class="muted">हिंदी माध्यम को प्राथमिकता • अभ्यास और रिवीजन</p>
+</section>
+<section class="panel">
+<h2>कक्षा 10 – विषय</h2>
+<div class="grid" id="subjects"></div>
+</section>
+<section class="panel">
+<h2 id="heading">पढ़ाई शुरू करें</h2>
+<div id="content">ऊपर किसी विषय को चुनें।</div>
+</section>
+<section class="panel">
+<h2>AI गुरु</h2>
+<p>अपना सवाल लिखें। अभी यह डेमो सुविधा है; लाइव AI जवाब के लिए सुरक्षित सर्वर और AI सेवा जोड़नी होगी।</p>
+<input id="question" placeholder="अपना सवाल यहाँ लिखें…">
+<button class="primary" onclick="ask()">सवाल भेजें</button>
+<p id="answer" class="muted"></p>
+</section>
+</main>
+<footer>© RS WISDOM • शैक्षिक अभ्यास के लिए</footer>
+<script>
+const data={
+"हिंदी":["अपठित गद्यांश का अभ्यास करें।","व्याकरण: संधि, समास, मुहावरे और वाक्य-शुद्धि दोहराएँ।","लेखन: पत्र, अनुच्छेद और सूचना लेखन का अभ्यास करें।"],
+"English":["Practice reading comprehension and grammar.","Revise tenses, voice, narration and writing skills.","Write short answers in simple English."],
+"गणित":["वास्तविक संख्याएँ","बहुपद और दो चर वाले रैखिक समीकरण","त्रिभुज, निर्देशांक ज्यामिति","त्रिकोणमिति और वृत्त","क्षेत्रमिति, सांख्यिकी और प्रायिकता"],
+"विज्ञान":["रासायनिक अभिक्रियाएँ एवं समीकरण","अम्ल, क्षार एवं लवण","जीवन प्रक्रियाएँ और नियंत्रण एवं समन्वय","प्रकाश, विद्युत और चुंबकीय प्रभाव","हमारा पर्यावरण"],
+"सामाजिक विज्ञान":["इतिहास: यूरोप में राष्ट्रवाद और भारत में राष्ट्रवाद","भूगोल: संसाधन एवं विकास, कृषि, विनिर्माण उद्योग","नागरिक शास्त्र: सत्ता की साझेदारी, संघवाद, लोकतंत्र","अर्थशास्त्र: विकास, मुद्रा और साख, वैश्वीकरण"],
+"संस्कृत":["शब्दरूप और धातुरूप का अभ्यास","संधि एवं समास","अनुवाद और व्याकरण","पाठ्यपुस्तक के प्रश्न-उत्तर"]
+};
+const root=document.getElementById('subjects');
+Object.keys(data).forEach(s=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>show(s);root.appendChild(b)});
+function show(s){document.getElementById('heading').textContent=s;let c=document.getElementById('content');c.innerHTML='<ul>'+data[s].map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="muted">ये शुरुआती विषय-सूची/रिवीजन बिंदु हैं, पूर्ण अध्याय नोट्स या सत्यापित PYQ नहीं।</p>'}
+function ask(){let q=document.getElementById('question').value.trim();document.getElementById('answer').textContent=q?'यह डेमो वेबसाइट अभी AI से जुड़ी नहीं है। अपने शिक्षक से सवाल पूछें या बाद में AI सेवा जोड़ें।':'पहले अपना सवाल लिखें।'}
+</script>
+</body></html>
